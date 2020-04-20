@@ -1,4 +1,4 @@
-## Upgrading dependent language packages
+# Upgrading dependent language packages
 
 Process for upgrading a language package for some target language:
 
@@ -22,3 +22,19 @@ Process for upgrading a language package for some target language:
 * For Java, we use an (old, as of 4/20/20) version of http://javaparser.org/ , with language-java's parser as a fallback (as it contains numerous parser bugs), using https://github.com/jkoppel/javaparser-to-hs . If there are AST changes, javaparser-to-hs bridge will need to be updated. Long-term, one option is to generate a Haskell AST from javaparser and drop dependence on language-java, though we will still need a pretty-printer.
 
 * For language-javascript, its pretty-printer is useless without maintaining a lot of annotations about locations in the original source code. We have written our own pretty-printer to use instead. It may need to be updated.
+
+## Upgrades and Correctness of Mapping
+
+At the core of Cubix is a library of generic nodes meant to be model constructs in many languages. Each such node has an informal semantics, and it's the responsibility of the maintainer of each language integration to make sure the translation of language-specific into generic nodes respects these semantics, even though languages can be full of corner cases.
+
+Some transformations have specs that depend on the thoroughness of a translation. For example, many transformations expect all variable declarations to be captured as `VarDecl` nodes.
+
+Some generic node semantics interact. For example, as of 4/20/20, the generic `Block` node delimits a scope for all `VarDecl` nodes.
+
+As of 4/20/20, our JavaScript integration only supports ES5, missing a lot of features in ES6, including `const` and `let` variable declarations.
+
+Suppose we upgraded to an ES6 AST without programming translations for `const` and `let`. Then there would be variable declarations not captured by generic nodes.
+
+Suppose we added translations for `const` and `let` without changing `Block`. Our JavaScript translator only uses `Block` for function scopes, as other blocks do not delimit scopes in ES5. In ES6, blocks delimit scopes for `let` and `const` variables but not `var` variables, so we will need to do something more complicated.
+
+This is why one must be careful before upgrading a language definition that includes new syntax. It may compile, and old tests with only old language features may pass, but that doesn't make it correct.
