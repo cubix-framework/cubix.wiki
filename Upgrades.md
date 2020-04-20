@@ -10,7 +10,7 @@ Process for upgrading a language package for some target language:
 
 * Update the Cubix language definition immediately to the new version of the language. Test all transformations.
 
-* Fork an old version of the package, update it to latest GHC, switch dependence to this version, and create a ticket in BACKLOG to later upgrade support of this language. If you pick this option, then the upgrade is done; ignore remaining steps.
+* Fork an old version of the package (under the same username as our other packages), update it to latest GHC, switch dependence to this version, and create a ticket in BACKLOG to later upgrade support of this language. If you pick this option, then the upgrade is done; ignore remaining steps.
 
 4. If we have forked the package, then re-apply our changes to the new version, and depending on helpfulness/responsiveness of maintainer, attempt to get merged.
 
