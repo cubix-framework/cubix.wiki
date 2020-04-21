@@ -1,0 +1,13 @@
+##  The spectrum of "useful for not Cubix" vs. "only exists to support Cubix"
+
+Here is a vague proto-policy for how to make the decision of "Should I specialize this codebase in ways that make it less useful for non-Cubix applicatiions?" (As of 4/21/20.)
+
+compdata is basically a separate codebase, theoretically useful outside Cubix. It already does some of this special-casing, and may continue to do so.
+
+comptrans is basically part of Cubix, and is described in the Cubix paper. Its purpose is modular decomposition of existing language definitions, i.e.: it can only be used for Cubix-like things.. While maintaining some modularity, we can make decisions specifically to make it support Cubix.
+
+compstrat is in-between. It's an interesting artifact in its own right, and hypothetically useful for other users of compdata.
+
+## On support for old GHC
+
+Cubix does not need to support old GHC. Perhaps when we have more users, we'll need to stay backward-compatible with old GHC, but, right no, we don't.
