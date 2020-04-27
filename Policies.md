@@ -18,6 +18,6 @@ Cubix (and codebases designed explicitly to support it) does not need to support
 
 ### `TypeApplications` vs. `Proxy` for Passing Type Parameters
 
-**REQUEST:** If you understand why signatures like `foo :: (ctx a) => a -> a` require `AllowAmbiguousTypes`, please explain to project leadership so this policy can be improved.
+The question of whether to allow regular use of `AllowAmbiguousTypes` is still undecided. The main argument against: Sreenidhi claims to have encountered a situation where `AllowAmbiguousTypes` caused a defect that would not be caught by the compiler. Concrete examples would be welcome, to help determine if examples exist that would not be eliminated by other restrictions on use.
 
 For any function meant to be part of the external interface of a logical module (grouping of files), so that ease of use is a substantial consideration, if it can be given a signature using `TypeApplications` without requiring `AllowAmbiguousTypes`, then do so.
