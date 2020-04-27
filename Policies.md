@@ -1,3 +1,5 @@
+# Differences Between Codebases
+
 ##  The spectrum of "useful for not Cubix" vs. "only exists to support Cubix"
 
 Here is a vague proto-policy for how to make the decision of "Should I specialize this codebase in ways that make it less useful for non-Cubix applicatiions?" (As of 4/21/20.)
@@ -11,3 +13,11 @@ compstrat is in-between. It's an interesting artifact in its own right, and hypo
 ## On support for old GHC
 
 Cubix does not need to support old GHC. Perhaps when we have more users, we'll need to stay backward-compatible with old GHC, but, right no, we don't.
+
+# On GHC Extensions
+
+### `TypeApplications` vs. `Proxy` for Passing Type Parameters
+
+**REQUEST:** If you understand why signatures like `foo :: (ctx a) => a -> a` require `AllowAmbiguousTypes`, please explain to project leadership so this policy can be improved.
+
+For any function meant to be part of the external interface of a logical module (grouping of files), so that ease of use is a substantial consideration, if it can be given a signature using `TypeApplications` without requiring `AllowAmbiguousTypes`, then do so.
