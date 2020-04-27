@@ -12,7 +12,7 @@ compstrat is in-between. It's an interesting artifact in its own right, and hypo
 
 ## On support for old GHC
 
-Cubix does not need to support old GHC. Perhaps when we have more users, we'll need to stay backward-compatible with old GHC, but, right no, we don't.
+Cubix (and codebases designed explicitly to support it) does not need to support old GHC. Perhaps when we have more users, we'll need to stay backward-compatible with old GHC, but, right now, we don't.
 
 # On GHC Extensions
 
