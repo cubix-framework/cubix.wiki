@@ -18,7 +18,7 @@ Unicode names are prohibited.
 
 `h` prefix / `H` prefix/suffix (e.g.: `htraverse`, `HTraversable`, `caseH`): Higher-order functor. Refers to operations that work on type constructors of kind `(*->*)->(*->*)`. Used in compdata to distinguish terms that operate over multi-sorted terms, signatures represented by higher-order functors, vs. ones for single-sorted terms, which use type functions of kind `*->*`.
 
-`Cxt`: "Context." (Jimmy's note: I personally hate this abbreviation, and prefer "ctx," but it's frequently 
+`Cxt`: "Context." In programming languages, refers to a term with a hole (look up "reduction semantics"). Confusingly, also refers to the set of type assumptions and typeclass constraints when typechecking a term, or, in Haskell, the explicitly-written typeclass constraints of a function. (Jimmy's note: I personally hate this abbreviation, and prefer "ctx," but it's frequently used in the literature, and in compdata.)
 
 `c`: "Constraint." Used for type constructors which return a constraint kind.
 
