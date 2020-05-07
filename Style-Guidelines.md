@@ -8,4 +8,29 @@ Place `{-# LANGUAGE #-}` pragmas at the top of the file on their own line. Alpha
 
 ## Naming
 
+# Policies
+
 Unicode names are prohibited.
+
+# Cubix/Compdata Common names and abbreviations
+
+`h` prefix / `H` prefix/suffix (e.g.: `htraverse`, `HTraversable`, `caseH`): Higher-order functor. Refers to operations that work on type constructors of kind `(*->*)->(*->*)`. Used in compdata to distinguish terms that operate over multi-sorted terms, signatures represented by higher-order functors, vs. ones for single-sorted terms, which use type functions of kind `*->*`.
+
+`Cxt`: "Context." (Jimmy's note: I personally hate this abbreviation, and prefer "ctx," but it's frequently 
+
+`c`: "Constraint." Used for type constructors which return a constraint kind.
+
+`f`,`g`: "Functor." `g` used when there are multiple.
+
+`l`: "Label." Frequently used in Cubix for the sort of a term.
+
+Suffix `L` (e.g.: `ExpL`): "Label." Used in Cubix for the type associated with a sort.
+
+# Compstrat naming conventions
+
+This naming scheme was taken from the [https://hackage.haskell.org/package/kure-0.2](KURE) library.
+
+Suffix `R` (e.g.: `anybuR`): Rewrite; means the function is type-preserving
+Suffix `T` (e.g.: `anybuR`): Rewrite; means the function is type-preserving
+`td` (e.g.: `crushtdT`): Top-down traversal
+`bu` (e.g.: `anybuR`): Bottom-up traversal
