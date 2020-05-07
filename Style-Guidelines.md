@@ -35,6 +35,9 @@ Prefix `K` (e.g.: `KExtractF`, `KDynCase`): A reference to the K combinator in c
 This naming scheme was taken from the [https://hackage.haskell.org/package/kure-0.2](KURE) library.
 
 Suffix `R` (e.g.: `anybuR`): Rewrite; means the function is type-preserving
+
 Suffix `T` (e.g.: `anybuR`): Rewrite; means the function is type-preserving
+
 `td` (e.g.: `crushtdT`): Top-down traversal
+
 `bu` (e.g.: `anybuR`): Bottom-up traversal
