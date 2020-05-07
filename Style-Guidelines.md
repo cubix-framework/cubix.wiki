@@ -19,9 +19,13 @@ Unicode names are prohibited.
 `h` prefix / `H` prefix/suffix (e.g.: `htraverse`, `HTraversable`, `caseH`): Higher-order functor. Refers to operations that work on type constructors of kind `(*->*)->(*->*)`. Used in compdata to distinguish terms that operate over multi-sorted terms, signatures represented by higher-order functors, vs. ones for single-sorted terms, which use type functions of kind `*->*`.
 
 `Cxt`: "Context." (Jimmy's note: I personally hate this abbreviation, and prefer "ctx," but it's frequently 
+
 `c`: "Constraint." Used for type constructors which return a constraint kind.
+
 `f`,`g`: "Functor." `g` used when there are multiple.
+
 `l`: "Label." Frequently used in Cubix for the sort of a term.
+
 Suffix `L` (e.g.: `ExpL`): "Label." Used in Cubix for the type associated with a sort.
 
 Prefix `K` (e.g.: `KExtractF`, `KDynCase`): A reference to the K combinator in combinatory logic. An instance of `KFoo f` implies an instance of `Foo (HFix f)`. **Jimmy picked up this naming convention from compdata and really liked it, but is having trouble reconstructing the reasons why it's so fittin.**
