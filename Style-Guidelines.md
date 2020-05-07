@@ -10,11 +10,11 @@ Place `{-# LANGUAGE #-}` pragmas at the top of the file on their own line. Alpha
 
 ## Naming
 
-# Policies
+### Policies
 
 Unicode names are prohibited.
 
-# Cubix/Compdata Common names and abbreviations
+### Cubix/Compdata Common names and abbreviations
 
 `h` prefix / `H` prefix/suffix (e.g.: `htraverse`, `HTraversable`, `caseH`): Higher-order functor. Refers to operations that work on type constructors of kind `(*->*)->(*->*)`. Used in compdata to distinguish terms that operate over multi-sorted terms, signatures represented by higher-order functors, vs. ones for single-sorted terms, which use type functions of kind `*->*`.
 
