@@ -28,7 +28,7 @@ Unicode names are prohibited.
 
 Suffix `L` (e.g.: `ExpL`): "Label." Used in Cubix for the type associated with a sort.
 
-# Compstrat naming conventions
+### Compstrat naming conventions
 
 This naming scheme was taken from the [https://hackage.haskell.org/package/kure-0.2](KURE) library.
 
