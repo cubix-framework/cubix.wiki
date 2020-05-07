@@ -2,6 +2,8 @@ Cubix, compstrat, and comptrans use a modified version of the Snap style rules: 
 
 The style guideline of cubix-compdata is "Try to make your code blend in with what is already there."
 
+These differences exist because cubix-compdata is a fork of an existing project.
+
 ## GHC Extensions
 
 Place `{-# LANGUAGE #-}` pragmas at the top of the file on their own line. Alphabetize all GHC extensions.
