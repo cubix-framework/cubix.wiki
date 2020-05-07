@@ -30,6 +30,8 @@ Suffix `L` (e.g.: `ExpL`): "Label." Used in Cubix for the type associated with a
 
 Prefix `K` (e.g.: `KExtractF`, `KDynCase`): A reference to the K combinator in combinatory logic. An instance of `KFoo f` implies an instance of `Foo (HFix f)`. **Jimmy picked up this naming convention from compdata and really liked it, but is having trouble reconstructing the reasons why it's so fittin.**
 
+Prefix `i`:  Short for "inject," used for smart constructors. From the original Data Types à la Carte paper.
+
 ### Compstrat naming conventions
 
 This naming scheme was taken from the [https://hackage.haskell.org/package/kure-0.2](KURE) library.
