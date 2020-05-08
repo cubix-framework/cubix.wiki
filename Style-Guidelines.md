@@ -38,9 +38,9 @@ Prefix `i`:  Short for "inject," used for smart constructors. From the original 
 
 This naming scheme was taken from the [KURE](https://hackage.haskell.org/package/kure-0.2) library.
 
-Suffix `R` (e.g.: `anybuR`): Rewrite; means the function is type-preserving
+Suffix `R` (e.g.: `anybuR`): Rewrite; means the function is type-preserving (rewrites a term to another term of the same sort).
 
-Suffix `T` (e.g.: `anybuR`): Rewrite; means the function is type-preserving
+Suffix `T` (e.g.: `onetdT`): Translate; means the function rewrites a tree to a fixed type.
 
 `td` (e.g.: `crushtdT`): Top-down traversal
 
