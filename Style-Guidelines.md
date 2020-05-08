@@ -26,6 +26,8 @@ Unicode names are prohibited.
 
 `l`: "Label." Frequently used in Cubix for the sort of a term.
 
+`i`: "Index." Frequently used in compdata for the sort of a term.
+
 Suffix `L` (e.g.: `ExpL`): "Label." Used in Cubix for the type associated with a sort.
 
 Prefix `K` (e.g.: `KExtractF`, `KDynCase`): A reference to the K combinator in combinatory logic. An instance of `KFoo f` implies an instance of `Foo (HFix f)`. **Jimmy picked up this naming convention from compdata and really liked it, but is having trouble reconstructing the reasons why it's so fittin.**
