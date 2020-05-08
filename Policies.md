@@ -21,3 +21,14 @@ Cubix (and codebases designed explicitly to support it) does not need to support
 The question of whether to allow regular use of `AllowAmbiguousTypes` is still undecided. The main argument against: Sreenidhi claims to have encountered a situation where `AllowAmbiguousTypes` caused a defect that would not be caught by the compiler. Concrete examples would be welcome, to help determine if examples exist that would not be eliminated by other restrictions on use.
 
 For any function meant to be part of the external interface of a logical module (grouping of files), so that ease of use is a substantial consideration, if it can be given a signature using `TypeApplications` without requiring `AllowAmbiguousTypes`, then do so.
+
+# On what kind of code is acceptable in different parts of Cubix
+
+`Cubix.Language.Parametric.*`, except `Cubix.Language.Parametric.Syntax`, is core framework code. So is `Cubix.Language.Info`.
+
+`Cubix.Language.Parametric.Syntax` and the specific language folders are normal framework code.
+
+`Cubix.Transformations` is user code that just happens to be shipped with Cubix.
+
+Some guidelines:
+* Only core framework code may deal with facts about the raw representation of terms.
