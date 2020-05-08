@@ -31,4 +31,4 @@ For any function meant to be part of the external interface of a logical module 
 `Cubix.Transformations` is user code that just happens to be shipped with Cubix.
 
 Some guidelines:
-* Only core framework code may deal with facts about the raw representation of terms.
+* Only core framework code may deal with facts about the raw representation of terms. `HFix` and `Sum` should not be appearing outside these modules (and should still be used sparingly within those modules). (Roughly: Most operations are done in terms of terms and signatures; `HFix` and `Sum` are about the underlying tree representation.)
