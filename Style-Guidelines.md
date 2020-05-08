@@ -34,7 +34,7 @@ Prefix `i`:  Short for "inject," used for smart constructors. From the original 
 
 ### Compstrat naming conventions
 
-This naming scheme was taken from the [https://hackage.haskell.org/package/kure-0.2](KURE) library.
+This naming scheme was taken from the [KURE](https://hackage.haskell.org/package/kure-0.2) library.
 
 Suffix `R` (e.g.: `anybuR`): Rewrite; means the function is type-preserving
 
