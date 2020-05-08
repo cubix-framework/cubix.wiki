@@ -22,7 +22,27 @@ The question of whether to allow regular use of `AllowAmbiguousTypes` is still u
 
 For any function meant to be part of the external interface of a logical module (grouping of files), so that ease of use is a substantial consideration, if it can be given a signature using `TypeApplications` without requiring `AllowAmbiguousTypes`, then do so.
 
-# On what kind of code is acceptable in different parts of Cubix
+# On information hiding
+
+One of Haskell's great flaws is that it lacks a real module system.
+
+If you want to hide a data declaration, and guarantee that you can change the constructors without breaking any importing module, then you have options.
+
+But if you're doing lots of higher-kinded programming as we are and need to hide a type synonym, then you don't have this option.
+
+And if you want to hide a predicative property, like "<x> is represented by trees of a certain shape," (or see the string sanitization example in ["You are a Program Synthesizer"](http://www.pathsensitive.com/2018/12/my-strange-loop-talk-you-are-program.html)), then it's down to discipline.
+
+### Hidden representations
+
+Pretend compdata has these declaration:
+
+    opaque type Signature = [(*->*)->(*->*)]
+    opaque type Sort = *
+    type Term :: Signature -> Sort -> *
+
+Then importing modules may freely operate on signatures and terms, but would not be allowed to write `HFix (Sum fs)` (the raw tree representation) and use the fact that this is equivalent to `Term fs`.
+
+### Regions of the codebase
 
 `Cubix.Language.Parametric.*`, except `Cubix.Language.Parametric.Syntax`, is core framework code. So is `Cubix.Language.Info`.
 
@@ -30,5 +50,5 @@ For any function meant to be part of the external interface of a logical module 
 
 `Cubix.Transformations` is user code that just happens to be shipped with Cubix.
 
-Some guidelines:
-* Only core framework code may deal with facts about the raw representation of terms. `HFix` and `Sum` should not be appearing outside these modules (and should still be used sparingly within those modules). (Roughly: Most operations are done in terms of terms and signatures; `HFix` and `Sum` are about the underlying tree representation.)
+
+Only core framework code may know about the raw representation of terms. `HFix` and `Sum` should not be appearing outside these modules (and should still be used sparingly within those modules). 
