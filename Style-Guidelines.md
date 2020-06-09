@@ -30,7 +30,7 @@ Unicode names are prohibited.
 
 Suffix `L` (e.g.: `ExpL`): "Label." Used in Cubix for the type associated with a sort.
 
-Prefix `K` (e.g.: `KExtractF`, `KDynCase`): A reference to the K combinator in combinatory logic. An instance of `KFoo f` implies an instance of `Foo (HFix f)`. **Jimmy picked up this naming convention from compdata and really liked it, but is having trouble reconstructing the reasons why it's so fittin.**
+Prefix `K` (e.g.: `KExtractF`, `KDynCase`): A reference to the K combinator in combinatory logic. An instance of `KFoo f` implies an instance of `Foo (HFix f)`. **Jimmy picked up this naming convention from compdata and really liked it, but is having trouble reconstructing the reasons why it's so fitting.**
 
 Prefix `i`:  Short for "inject," used for smart constructors. From the original Data Types à la Carte paper.
 
