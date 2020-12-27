@@ -34,13 +34,13 @@ And if you want to hide a predicative property, like "<x> is represented by tree
 
 ### Hidden representations
 
-Pretend compdata has these declaration:
+`compdata` has several kind synonyms, e.g.:
 
-    opaque type Signature = [(*->*)->(*->*)]
-    opaque type Sort = *
+    type Sort = *
+    type Signature = [(Sort->*)->(Sort->*)]
     type Term :: Signature -> Sort -> *
 
-Then importing modules may freely operate on signatures and terms, but would not be allowed to write `HFix (Sum fs)` (the raw tree representation) and use the fact that this is equivalent to `Term fs`.
+Treat these opaquely. Then importing modules may freely operate on signatures and terms, but would not be allowed to write `HFix (Sum fs)` (the raw tree representation) and use the fact that this is equivalent to `Term fs`.
 
 ### Regions of the codebase
 
