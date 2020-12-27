@@ -40,7 +40,9 @@ And if you want to hide a predicative property, like "<x> is represented by tree
     type Signature = [(Sort->*)->(Sort->*)]
     type Term :: Signature -> Sort -> *
 
-Treat these opaquely. Also treat type constructors such as `Term :: Signature -> Sort -> *` opaquely. This means that importing modules may freely operate on signatures and terms, but would not be allowed to write `HFix (Sum fs)` (the raw tree representation) and use the fact that this is equivalent to `Term fs`.
+Treat these opaquely. Also treat type constructors such as `Term :: Signature -> Sort -> *` opaquely. This means that importing modules may freely operate on signatures and terms, but would not be allowed to write `HFix (Sum fs)`. (the raw tree representation) and use the fact that this is equivalent to `Term fs`. Use these kind signatures and do not drop down to raw kinds like `* -> *`.
+
+The switch to kind synonyms was made recently (Dec 2020) when we realized it was possible, and it's possible there is still code that relies on the definitions of these kinds. Haskell does not provide support expunging the codebase of such uses.
 
 ### Regions of the codebase
 
