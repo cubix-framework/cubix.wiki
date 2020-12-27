@@ -40,7 +40,7 @@ And if you want to hide a predicative property, like "<x> is represented by tree
     type Signature = [(Sort->*)->(Sort->*)]
     type Term :: Signature -> Sort -> *
 
-Treat these opaquely. Then importing modules may freely operate on signatures and terms, but would not be allowed to write `HFix (Sum fs)` (the raw tree representation) and use the fact that this is equivalent to `Term fs`.
+Treat these opaquely. Also treat type constructors such as `Term :: Signature -> Sort -> *` opaquely. This means that importing modules may freely operate on signatures and terms, but would not be allowed to write `HFix (Sum fs)` (the raw tree representation) and use the fact that this is equivalent to `Term fs`.
 
 ### Regions of the codebase
 
